@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cute Virtual Pet</title>
+
+    <style>
+      /* --- Root and Base --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", "Segoe UI", sans-serif;
+      }
+
+      /* UPDATED: Streamlined palette focusing entirely on the soft tones of #FFB6C1 */
+      :root {
+        --bg-color-start: #2e1d24; /* Muted dark cocoa-rose background base */
+        --bg-color-end: #4a2f3b; /* Deep dusty-rose background complement */
+        --container-bg: rgba(
+          74,
+          47,
+          59,
+          0.8
+        ); /* Translucent rose-tinted glass */
+        --screen-border: 10px solid #2e1d24;
+        --text-color: #fdfdfd;
+        --h1-color: #ffb6c1; /* USER COLOR: Sweet light pink title */
+        --message-color: #ffe9a8;
+        --fill-fullness: #ffb6c1; /* USER COLOR: Unified soft pink stat fill */
+        --fill-energy: #7b9acc;
+        --fill-happiness: #8ac926;
+        --border-color: rgba(
+          255,
+          182,
+          193,
+          0.2
+        ); /* USER COLOR: Delicate glowing pink border */
+        --btn-feed: #ffb6c1; /* USER COLOR: Soft pink action button */
+        --btn-sleep: #7b9acc;
+        --btn-play: #8ac926;
+        --btn-theme: #5e3c4b;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--bg-color-start),
+          var(--bg-color-end)
+        );
+        color: var(--text-color);
+        transition: background 0.5s ease;
+      }
+
+      .container {
+        width: 360px;
+        background: var(--container-bg);
+        padding: 30px;
+        border-radius: 40px;
+        border: var(--border-color) 2px solid;
+        text-align: center;
+        box-shadow:
+          0 15px 40px rgba(0, 0, 0, 0.4),
+          0 0 25px rgba(255, 182, 193, 0.15); /* Soft pink atmospheric aura glow */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        backdrop-filter: blur(12px);
+        transition:
+          background 0.5s ease,
+          border-color 0.5s ease;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+        color: var(--h1-color);
+        font-size: 26px;
+        letter-spacing: 1px;
+        font-weight: 600;
+        text-shadow: 0 2px 8px rgba(255, 182, 193, 0.3);
+      }
+
+      /* --- Modern Handheld Screen Area --- */
+      .screen {
+        width: 100%;
+        height: 240px;
+        background: #1a1014; /* Deep chocolate-rose screen void */
+        border-radius: 20px;
+        border: 4px solid rgba(255, 182, 193, 0.1); /* USER COLOR: Soft pink screen rim */
+        padding: 20px;
+        margin-bottom: 10px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.5s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- ULTRA-CUTE PET --- */
+      .pet-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 20px auto 0 auto;
+      }
+
+      .crown {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 16px;
+        animation: float 2s infinite ease-in-out;
+        z-index: 5;
+      }
+
+      .pet-body {
+        width: 110px;
+        height: 110px;
+        background: linear-gradient(
+          135deg,
+          #ffb6c1,
+          #ffe0e5
+        ); /* USER COLOR: Beautiful #FFB6C1 gradient base */
+        border-radius: 50%;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow:
+          0 0 0 8px #ffb6c1,
+          0 0 0 14px rgba(255, 182, 193, 0.3),
+          /* Dual outer halo focusing on pure #FFB6C1 layers */ 0 10px 25px
+            rgba(0, 0, 0, 0.3);
+        animation: breath 4s infinite ease-in-out;
+        transition:
+          transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          background 0.5s;
+      }
+
+      .pet-body:hover {
+        transform: scale(1.08);
+      }
+
+      @keyframes breath {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.04);
+          box-shadow:
+            0 0 0 8px #ffb6c1,
+            0 0 0 14px rgba(255, 182, 193, 0.45),
+            0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+        }
+        50% {
+          transform: translate(-50%, -4px);
+        }
+      }
+
+      .ear {
+        width: 28px;
+        height: 32px;
+        background-color: #ffb6c1;
+        position: absolute;
+        top: -12px;
+        border-radius: 50% 50% 20% 20%;
+        z-index: -1;
+      }
+      .ear::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 5px;
+        width: 18px;
+        height: 20px;
+        background-color: #ffa4b2; /* Slightly darker pink shade for internal depth */
+        border-radius: 50% 50% 20% 20%;
+      }
+      .ear.left {
+        left: 10px;
+        transform: rotate(-15deg);
+      }
+      .ear.right {
+        right: 10px;
+        transform: rotate(15deg);
+      }
+
+      .cheek {
+        width: 14px;
+        height: 8px;
+        background-color: rgba(
+          255,
+          182,
+          193,
+          0.8
+        ); /* USER COLOR: Soft flushed pink cheeks */
+        border-radius: 50%;
+        position: absolute;
+        bottom: 28px;
+      }
+      .cheek.left {
+        left: 16px;
+      }
+      .cheek.right {
+        right: 16px;
+      }
+
+      .paw {
+        width: 16px;
+        height: 16px;
+        background-color: #ffe0e5;
+        border-radius: 50%;
+        position: absolute;
+        bottom: 4px;
+        box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+      }
+      .paw.left {
+        left: 24px;
+      }
+      .paw.right {
+        right: 24px;
+      }
+
+      .face {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        top: -4px;
+        font-size: 20px;
+        color: #4a2f3b; /* Darker rose tint for facial expressions to maintain soft theme */
+        font-weight: bold;
+        user-select: none;
+      }
+
+      .eyes {
+        display: flex;
+        gap: 22px;
+        font-family: "Arial", sans-serif;
+        letter-spacing: -2px;
+      }
+
+      .mouth {
+        font-size: 22px;
+        margin-top: -4px;
+        font-family: "Arial", sans-serif;
+      }
+
+      /* --- Status UI Area --- */
+      .status {
+        width: 100%;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .stat-label {
+        font-weight: 600;
+        color: #fdfdfd;
+      }
+
+      /* --- Message Box (Above Buttons) --- */
+      .message {
+        margin: 12px 0 4px 0;
+        color: var(--message-color);
+        min-height: 25px;
+        font-size: 15px;
+        font-style: italic;
+        font-weight: 500;
+        transition: opacity 0.3s;
+        width: 100%;
+      }
+
+      /* --- Buttons Area --- */
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        width: 100%;
+      }
+
+      button {
+        border: none;
+        padding: 14px;
+        border-radius: 18px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        color: white;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+      }
+
+      button:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+      }
+
+      .feed {
+        background-color: var(--btn-feed);
+        color: #4a2f3b;
+      } /* Dark font contrast for clarity */
+      .sleep {
+        background-color: var(--btn-sleep);
+      }
+      .play {
+        background-color: var(--btn-play);
+      }
+      .dark {
+        background-color: var(--btn-theme);
+      }
+
+      /* --- UPDATED: Inverse Light Pastel Theme Alternative --- */
+      body.light-theme {
+        --bg-color-start: #ffb6c1; /* USER COLOR: Crisp Light Pink background base */
+        --bg-color-end: #fff0f2;
+        --container-bg: rgba(255, 255, 255, 0.9);
+        --border-color: rgba(255, 182, 193, 0.4);
+        --text-color: #4a2f3b;
+        --h1-color: #e58595;
+        --message-color: #7d445e;
+        --btn-theme: #ecc0c7;
+      }
+      body.light-theme .screen {
+        background: #fffafa;
+        border: 4px solid rgba(255, 182, 193, 0.2);
+      }
+      body.light-theme .stat-label {
+        color: #4a2f3b;
+      }
+      body.light-theme .feed {
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Mochi 🍡</h1>
+
+      <div class="screen">
+        <div class="pet-wrapper">
+          <div class="crown">👑</div>
+          <div class="pet-body" id="pet" onclick="petReaction()">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="cheek left"></div>
+            <div class="cheek right"></div>
+            <div class="paw left"></div>
+            <div class="paw right"></div>
+
+            <div class="face">
+              <div class="eyes" id="pet-eyes">◕_◕</div>
+              <div class="mouth" id="pet-mouth">w</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status">
+          <div class="stat-row">
+            <span class="stat-label">Fullness 🍔:</span>
+            <span><span id="fullness">50</span>%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Energy 😴:</span>
+            <span><span id="energy">50</span>%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Happy 🎮:</span>
+            <span><span id="happy">50</span>%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="message" id="message">Mochi is waiting for you...</div>
+
+      <div class="buttons">
+        <button class="feed" onclick="feedPet()">Feed 🍔</button>
+        <button class="sleep" onclick="sleepPet()">Sleep 😴</button>
+        <button class="play" onclick="playPet()">Play 🎮</button>
+        <button class="dark" onclick="toggleTheme()">Theme 🌙</button>
+      </div>
+    </div>
+
+    <script>
+      let fullness = 50;
+      let energy = 50;
+      let happiness = 50;
+      let isSleeping = false;
+      let hasDied = false;
+
+      const eyesEl = document.getElementById("pet-eyes");
+      const mouthEl = document.getElementById("pet-mouth");
+      const petEl = document.getElementById("pet");
+
+      function updateStats() {
+        if (hasDied) return;
+
+        fullness = Math.max(0, Math.min(100, fullness));
+        energy = Math.max(0, Math.min(100, energy));
+        happiness = Math.max(0, Math.min(100, happiness));
+
+        if (fullness === 0 && energy === 0) {
+          die();
+          return;
+        }
+
+        document.getElementById("fullness").innerText = fullness;
+        document.getElementById("energy").innerText = energy;
+        document.getElementById("happy").innerText = happiness;
+
+        updateExpression();
+      }
+
+      function updateExpression() {
+        if (hasDied) return;
+
+        if (isSleeping) {
+          eyesEl.innerText = "ー_ー";
+          mouthEl.innerText = "z";
+          petEl.style.background = "linear-gradient(135deg, #e2cdff, #FFB6C1)";
+          return;
+        }
+
+        if (fullness < 20 || happiness < 20 || energy < 20) {
+          if (fullness < happiness && fullness < energy) {
+            eyesEl.innerText = "◕△◕";
+            mouthEl.innerText = "o";
+            petEl.style.background =
+              "linear-gradient(135deg, #ffdfba, #FFB6C1)";
+          } else if (happiness < fullness && happiness < energy) {
+            eyesEl.innerText = "✖_✖";
+            mouthEl.innerText = "∧";
+            petEl.style.background =
+              "linear-gradient(135deg, #b5e7a0, #FFB6C1)";
+          } else {
+            eyesEl.innerText = "◕〜◕";
+            mouthEl.innerText = "◡";
+            petEl.style.background =
+              "linear-gradient(135deg, #FFB6C1, #e0e0ff)";
+          }
+          checkMood();
+          return;
+        }
+
+        if (happiness > 80 && fullness > 70 && energy > 70) {
+          eyesEl.innerText = "★‿★";
+          mouthEl.innerText = "w";
+          petEl.style.background = "linear-gradient(135deg, #FFB6C1, #ffe0e5)";
+        } else {
+          eyesEl.innerText = "◕_◕";
+          mouthEl.innerText = "w";
+          petEl.style.background = "linear-gradient(135deg, #FFB6C1, #ffe0e5)";
+        }
+      }
+
+      function feedPet() {
+        if (isSleeping || hasDied) return;
+
+        fullness += 20;
+        energy -= 5;
+        showMessage("Yummy! Mochi loved it! 🍔");
+        updateStats();
+      }
+
+      function sleepPet() {
+        if (hasDied) return;
+
+        if (!isSleeping) {
+          isSleeping = true;
+          showMessage("Night night Mochi! Zzz... 😴");
+          updateStats();
+        } else {
+          isSleeping = false;
+          energy = 100;
+          fullness -= 10;
+          happiness -= 5;
+          showMessage("Good morning! I'm fully rested ✨");
+          updateStats();
+        }
+      }
+
+      function playPet() {
+        if (isSleeping || hasDied) return;
+
+        if (energy < 20) {
+          showMessage("Mochi is too tired to play! 🥱");
+          return;
+        }
+
+        happiness += 20;
+        fullness -= 15;
+        energy -= 10;
+        showMessage("Wheee! Fun times! 🎮");
+        updateStats();
+      }
+
+      function petReaction() {
+        if (hasDied) return;
+        if (isSleeping) {
+          showMessage("Shhh, Mochi is sleeping! 🤫");
+          return;
+        }
+
+        const prevEyes = eyesEl.innerText;
+        const prevMouth = mouthEl.innerText;
+
+        eyesEl.innerText = "♥‿♥";
+        mouthEl.innerText = "w";
+
+        showMessage("Meowww 💖 Mochi loves pets!");
+        happiness += 5;
+
+        setTimeout(() => {
+          if (!hasDied && !isSleeping) {
+            eyesEl.innerText = prevEyes;
+            mouthEl.innerText = prevMouth;
+            updateStats();
+          }
+        }, 1500);
+      }
+
+      function showMessage(text) {
+        if (hasDied) return;
+        const msgEl = document.getElementById("message");
+        msgEl.style.opacity = 0;
+        setTimeout(() => {
+          msgEl.innerText = text;
+          msgEl.style.opacity = 1;
+        }, 150);
+      }
+
+      function checkMood() {
+        if (hasDied) return;
+
+        if (fullness < 20) {
+          showMessage("Mochi is hungry! 😢");
+        } else if (happiness < 20) {
+          showMessage("Play with Mochi! 😭");
+        } else if (energy < 20) {
+          showMessage("Mochi is so sleepy... 🥱");
+        }
+      }
+
+      function die() {
+        hasDied = true;
+        document.getElementById("fullness").innerText = "0";
+        document.getElementById("energy").innerText = "0";
+        document.getElementById("happy").innerText = "0";
+
+        eyesEl.innerText = "✖_✖";
+        mouthEl.innerText = "💀";
+        petEl.style.background = "#666";
+
+        document.getElementById("message").innerText =
+          "Mochi fainted... 😭 Press theme to revive!";
+      }
+
+      function revive() {
+        fullness = 50;
+        energy = 50;
+        happiness = 50;
+        isSleeping = false;
+        hasDied = false;
+        showMessage("Mochi revived! 💖");
+        updateStats();
+      }
+
+      setInterval(() => {
+        if (hasDied) return;
+
+        if (isSleeping) {
+          energy += 1;
+          fullness -= 1;
+          happiness -= 1;
+        } else {
+          fullness -= 2;
+          energy -= 2;
+          happiness -= 2;
+        }
+
+        updateStats();
+      }, 4000);
+
+      function toggleTheme() {
+        document.body.classList.toggle("light-theme");
+        if (hasDied) revive();
+      }
+
+      updateStats();
+    </script>
+  </body>
+</html>

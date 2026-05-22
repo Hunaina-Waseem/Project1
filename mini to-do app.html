@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Cute To-Do List</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #ffd6e8, #d9cfff, #c7f5ff);
+
+        overflow: hidden;
+
+        transition: 0.4s;
+      }
+
+      /* DARK MODE */
+
+      body.dark {
+        background: linear-gradient(135deg, #1e1e2f, #2b2b45, #111827);
+      }
+
+      body.dark .container {
+        background: rgba(30, 30, 40, 0.7);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      body.dark h1 {
+        color: #ff9ec4;
+      }
+
+      body.dark input {
+        background: #2f2f46;
+        color: white;
+      }
+
+      body.dark .task-text {
+        color: white;
+      }
+
+      body.dark li {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      body.dark .cute-text {
+        color: #ddd;
+      }
+
+      /* Floating Hearts */
+
+      .heart {
+        position: absolute;
+        color: white;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh);
+          opacity: 0;
+        }
+
+        100% {
+          transform: translateY(-120vh);
+          opacity: 1;
+        }
+      }
+
+      /* MAIN BOX */
+
+      .container {
+        width: 380px;
+        background: rgba(255, 255, 255, 0.3);
+
+        backdrop-filter: blur(15px);
+
+        border: 2px solid rgba(255, 255, 255, 0.4);
+
+        border-radius: 30px;
+
+        padding: 30px;
+
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+        text-align: center;
+
+        transition: 0.4s;
+      }
+
+      h1 {
+        color: #ff4f87;
+        margin-bottom: 20px;
+        font-size: 32px;
+      }
+
+      /* TOP BAR */
+
+      .top-bar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 15px;
+      }
+
+      /* THEME BUTTON */
+
+      .theme-btn {
+        border: none;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #6c63ff;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .theme-btn:hover {
+        transform: scale(1.08);
+      }
+
+      /* INPUT */
+
+      .input-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      input {
+        flex: 1;
+        padding: 12px;
+
+        border: none;
+        outline: none;
+
+        border-radius: 15px;
+
+        background: white;
+
+        font-size: 15px;
+      }
+
+      /* BUTTON */
+
+      .add-btn {
+        border: none;
+        padding: 12px 18px;
+
+        border-radius: 15px;
+
+        background: #ff7eb3;
+
+        color: white;
+
+        font-size: 15px;
+        cursor: pointer;
+
+        transition: 0.3s;
+      }
+
+      .add-btn:hover {
+        transform: scale(1.08);
+        background: #ff4f87;
+      }
+
+      /* TASKS */
+
+      ul {
+        list-style: none;
+      }
+
+      li {
+        background: rgba(255, 255, 255, 0.7);
+
+        margin-bottom: 12px;
+
+        padding: 14px;
+
+        border-radius: 18px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        animation: pop 0.3s ease;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* TASK TEXT */
+
+      .task-text {
+        color: #444;
+        font-size: 15px;
+      }
+
+      /* DELETE BUTTON */
+
+      .delete-btn {
+        border: none;
+
+        background: #ff5c8a;
+
+        color: white;
+
+        padding: 8px 12px;
+
+        border-radius: 10px;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+      }
+
+      .delete-btn:hover {
+        background: #ff2e6e;
+        transform: scale(1.1);
+      }
+
+      /* EMPTY TEXT */
+
+      .cute-text {
+        color: #666;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Floating Hearts -->
+
+    <div class="heart" style="left: 10%">💖</div>
+    <div class="heart" style="left: 30%; animation-delay: 2s">✨</div>
+    <div class="heart" style="left: 50%; animation-delay: 4s">🌸</div>
+    <div class="heart" style="left: 70%; animation-delay: 1s">💗</div>
+    <div class="heart" style="left: 90%; animation-delay: 3s">🩷</div>
+
+    <!-- APP -->
+
+    <div class="container">
+      <!-- Theme Toggle -->
+
+      <div class="top-bar">
+        <button class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+      </div>
+
+      <h1>My To-Do List 🎀</h1>
+
+      <div class="input-box">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Write something cute..."
+        />
+
+        <button class="add-btn" onclick="addTask()">Add ✨</button>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <p class="cute-text">Stay productive and adorable 🌸</p>
+    </div>
+
+    <script>
+      function addTask() {
+        let input = document.getElementById("taskInput");
+
+        let taskText = input.value.trim();
+
+        if (taskText === "") {
+          alert("Please enter a task 🎀");
+          return;
+        }
+
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+
+        <span class="task-text">
+        💕 ${taskText}
+        </span>
+
+        <button
+        class="delete-btn"
+        onclick="deleteTask(this)">
+
+        Delete
+
+        </button>
+
+      `;
+
+        document.getElementById("taskList").appendChild(li);
+
+        input.value = "";
+      }
+
+      function deleteTask(button) {
+        button.parentElement.remove();
+      }
+
+      // Add task with Enter key
+
+      document
+        .getElementById("taskInput")
+        .addEventListener("keypress", function (event) {
+          if (event.key === "Enter") {
+            addTask();
+          }
+        });
+
+      // Toggle Dark Mode
+
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+
+        let themeBtn = document.querySelector(".theme-btn");
+
+        if (document.body.classList.contains("dark")) {
+          themeBtn.innerHTML = "☀️ Light Mode";
+        } else {
+          themeBtn.innerHTML = "🌙 Dark Mode";
+        }
+      }
+    </script>
+  </body>
+</html>
